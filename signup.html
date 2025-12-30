@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Create Account</h2>
+        <input type="text" id="name" placeholder="Full Name">
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+        <label class="checkbox">
+            <input type="checkbox" onclick="togglePassword('password')">
+            Show Password
+        </label>
+        <button onclick="signup()">Sign Up</button>
+        <button class="toggle-btn" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+        <p>Already have an account?
+            <a href="./index.html">Sign In</a>
+        </p>
+    </div>
+    <script src="./script.js"></script>
+
+</body>
+</html>

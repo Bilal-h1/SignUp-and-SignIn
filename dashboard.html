@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Dashboard</h2>
+        <h3 id="welcome"></h3>
+        <button onclick="logout()">Logout</button>
+        <button class="toggle-btn" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+    </div>
+    <script>
+        const user = JSON.parse(localStorage.getItem("loggedInUser"));
+        if (!user) {
+            window.location.href = "./index.html";
+        } else {
+            document.getElementById("welcome").innerText =
+                "Welcome, " + user.name;
+        }
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark");
+        }
+        function toggleDarkMode() {
+            document.body.classList.toggle("dark");
+            localStorage.setItem(
+                "theme",
+                document.body.classList.contains("dark") ? "dark" : "light"
+            );
+        }
+        function logout() {
+            localStorage.removeItem("loggedInUser");
+            window.location.href = "./index.html";
+        }
+        
+    </script>
+</body>
+</html>
